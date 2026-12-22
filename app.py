@@ -5,6 +5,7 @@ import io
 import segno
 from flask import Flask, Response, request, redirect, abort, render_template
 from datetime import datetime, timedelta, timezone
+from urllib.parse import urlparse
 
 app = Flask(__name__)
 DB = "urls.db"
@@ -47,14 +48,24 @@ def make_code(length=6):
     chars = string.ascii_letters + string.digits
     return "".join(random.choice(chars) for _ in range(length))
 
+def valid_url(url, own_host):
+    if len(url) > 2048 or any(c.isspace() for c in url):
+        return False, "That doesn't look like a valid URL"
+    parts = urlparse(url)
+    if parts.scheme not in ("http", "https") or not parts.netloc:
+        return False, "Give a URL starting with http:// or https://"
+    if parts.netloc.lower() == own_host.lower():
+        return False, "You can't shorten a link to this site itself"
+    return True, ""
 
 @app.route("/shorten")
 def shorten():
     long_url = request.args.get("url", "")
     alias = request.args.get("alias", "").strip()
     expires = request.args.get("expires", "")
-    if expires and expires not in EXPIRY:
-        return render_template("error.html", message="Invalid expiry option"), 400
+    ok, msg = valid_url(long_url, request.host)
+    if not ok:
+        return render_template("error.html", message=msg), 400
     expires_at = None
     if expires:
         expires_at = (datetime.now(timezone.utc) + EXPIRY[expires]).isoformat()
