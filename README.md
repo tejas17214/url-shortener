@@ -6,8 +6,10 @@ A small URL shortener built with Flask and SQLite. Paste a long link, get a shor
 
 - Shorten any http/https URL into a 6-character code
 - Custom aliases (e.g. `/my-link`) with validation and duplicate checks
-- Click counting on every redirect
-- Stats page for each link
+- Optional link expiry (1 hour, 1 day or 7 days)
+- QR code for every short link, with SVG download
+- Click counting and a stats page for each link
+- URL validation: rejects malformed, overly long or self-referencing links
 - Responsive dark UI with a one-click Copy button
 - Styled error and 404 pages
 
