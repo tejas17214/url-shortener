@@ -4,9 +4,15 @@ import string
 import io
 import segno
 from flask import Flask, Response, request, redirect, abort, render_template
+from datetime import datetime, timedelta, timezone
 
 app = Flask(__name__)
 DB = "urls.db"
+EXPIRY = {
+    "1h": timedelta(hours=1),
+    "1d": timedelta(days=1),
+    "7d": timedelta(days=7),
+}
 
 
 def get_db():
@@ -25,6 +31,9 @@ def init_db():
             clicks INTEGER NOT NULL DEFAULT 0
         )
     """)
+    cols = [r["name"] for r in conn.execute("PRAGMA table_info(urls)")]
+    if "expires_at" not in cols:
+        conn.execute("ALTER TABLE urls ADD COLUMN expires_at TEXT")
     conn.commit()
     conn.close()
 
@@ -43,6 +52,12 @@ def make_code(length=6):
 def shorten():
     long_url = request.args.get("url", "")
     alias = request.args.get("alias", "").strip()
+    expires = request.args.get("expires", "")
+    if expires and expires not in EXPIRY:
+        return render_template("error.html", message="Invalid expiry option"), 400
+    expires_at = None
+    if expires:
+        expires_at = (datetime.now(timezone.utc) + EXPIRY[expires]).isoformat()
 
     if not long_url.startswith(("http://", "https://")):
         return render_template("error.html", message="Give a URL starting with http:// or https://"), 400
@@ -56,8 +71,8 @@ def shorten():
         code = alias or make_code()
         try:
             conn.execute(
-                "INSERT INTO urls (code, long_url) VALUES (?, ?)",
-                (code, long_url),
+                "INSERT INTO urls (code, long_url, expires_at) VALUES (?, ?, ?)",
+                (code, long_url, expires_at),
             )
             break
         except sqlite3.IntegrityError:
@@ -70,14 +85,23 @@ def shorten():
     short_url = request.host_url + code
     return render_template("result.html", short_url=short_url, code=code)
 
+def is_expired(expires_at):
+    if not expires_at:
+        return False
+    return datetime.now(timezone.utc) > datetime.fromisoformat(expires_at)
 
 @app.route("/<code>")
 def follow(code):
     conn = get_db()
-    row = conn.execute("SELECT long_url FROM urls WHERE code = ?", (code,)).fetchone()
+    row = conn.execute(
+        "SELECT long_url, expires_at FROM urls WHERE code = ?", (code,)
+    ).fetchone()
     if row is None:
         conn.close()
         abort(404)
+    if is_expired(row["expires_at"]):
+        conn.close()
+        return render_template("error.html", message="This link has expired"), 410
     conn.execute("UPDATE urls SET clicks = clicks + 1 WHERE code = ?", (code,))
     conn.commit()
     conn.close()

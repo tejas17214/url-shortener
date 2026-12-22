@@ -1,16 +1,25 @@
 {% extends "base.html" %}
 {% block content %}
-  <h1>Shorten your links</h1>
-  <p class="sub">Paste a long URL and get a short one you can share anywhere.</p>
-  <form action="/shorten">
-    <label>
-      Long URL
-      <input type="url" name="url" placeholder="https://example.com/very/long/link" required>
-    </label>
-    <label>
-      Custom name <span class="optional">(optional)</span>
-      <input name="alias" placeholder="my-link">
-    </label>
-    <button>Shorten</button>
-  </form>
+<h1>Shorten your links</h1>
+<p class="sub">Paste a long URL and get a short one you can share anywhere.</p>
+<form action="/shorten">
+  <label>
+    Long URL
+    <input type="url" name="url" placeholder="https://example.com/very/long/link" required>
+  </label>
+  <label>
+    Custom name <span class="optional">(optional)</span>
+    <input name="alias" placeholder="my-link">
+  </label>
+  <label>
+    Expires
+    <select name="expires">
+      <option value="">Never</option>
+      <option value="1h">In 1 hour</option>
+      <option value="1d">In 1 day</option>
+      <option value="7d">In 7 days</option>
+    </select>
+  </label>
+  <button>Shorten</button>
+</form>
 {% endblock %}
