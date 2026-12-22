@@ -1,7 +1,9 @@
 import random
 import sqlite3
 import string
-from flask import Flask, request, redirect, abort, render_template
+import io
+import segno
+from flask import Flask, Response, request, redirect, abort, render_template
 
 app = Flask(__name__)
 DB = "urls.db"
@@ -98,6 +100,19 @@ def stats(code):
 @app.errorhandler(404)
 def not_found(e):
     return render_template("error.html", message="That short link doesn't exist"), 404
+
+@app.route("/qr/<code>")
+def qr(code):
+    conn = get_db()
+    row = conn.execute("SELECT code FROM urls WHERE code = ?", (code,)).fetchone()
+    conn.close()
+    if row is None:
+        abort(404)
+
+    img = segno.make(request.host_url + code, error="m")
+    buf = io.BytesIO()
+    img.save(buf, kind="svg", scale=8, border=2, dark="#0b1020", light="#ffffff")
+    return Response(buf.getvalue(), mimetype="image/svg+xml")
 
 if __name__ == "__main__":
     init_db()

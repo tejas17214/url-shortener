@@ -189,3 +189,24 @@ button:active { transform: translateY(0); }
   overflow-wrap: anywhere;
 }
 .info a:hover { text-decoration: underline; }
+
+.qr {
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+}
+.qr img {
+  width: 160px;
+  height: 160px;
+  padding: 10px;
+  background: #fff;
+  border-radius: 14px;
+}
+.qr a {
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-decoration: none;
+  border-bottom: 1px solid var(--border);
+}
+.qr a:hover { color: var(--text); }
