@@ -119,6 +119,8 @@ def stats(code):
         clicks=row["clicks"],
         long_url=row["long_url"],
         short_url=request.host_url + row["code"],
+        expires_iso=row["expires_at"],
+        expires_at=row["expires_at"][:16].replace("T", " ") + " UTC" if row["expires_at"] else None,
     )
 
 @app.errorhandler(404)

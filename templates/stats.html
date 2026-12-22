@@ -1,22 +1,40 @@
 {% extends "base.html" %}
 {% block content %}
-  <h1>Link stats</h1>
-  <p class="sub">See how your short link is doing.</p>
+<h1>Link stats</h1>
+<p class="sub">See how your short link is doing.</p>
 
-  <div class="stat">
-    <span class="stat-number">{{ clicks }}</span>
-    <span class="stat-label">{{ "click" if clicks == 1 else "clicks" }}</span>
-  </div>
+<div class="stat">
+  <span class="stat-number">{{ clicks }}</span>
+  <span class="stat-label">{{ "click" if clicks == 1 else "clicks" }}</span>
+</div>
 
-  <div class="info">
-    <span class="info-label">Short link</span>
-    <a href="{{ short_url }}" target="_blank">{{ short_url }}</a>
-  </div>
+<div class="info">
+  <span class="info-label">Short link</span>
+  <a href="{{ short_url }}" target="_blank">{{ short_url }}</a>
+</div>
 
-  <div class="info">
-    <span class="info-label">Original URL</span>
-    <a href="{{ long_url }}" target="_blank" rel="noopener">{{ long_url }}</a>
-  </div>
+<div class="info">
+  <span class="info-label">Original URL</span>
+  <a href="{{ long_url }}" target="_blank" rel="noopener">{{ long_url }}</a>
+</div>
 
-  <p class="links"><a href="/">← Shorten another</a></p>
+{% if expires_at %}
+<div class="info">
+  <span class="info-label">Expires</span>
+  <span id="expires" data-utc="{{ expires_iso }}">{{ expires_at }}</span>
+</div>
+{% endif %}
+
+<p class="links"><a href="/">← Shorten another</a></p>
+
+<script>
+  const el = document.getElementById("expires");
+  if (el && el.dataset.utc) {
+    el.textContent = new Date(el.dataset.utc).toLocaleString([], {
+      dateStyle: "medium",
+      timeStyle: "short",
+    });
+  }
+</script>
+
 {% endblock %}
