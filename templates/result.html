@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Your link is ready</h1>
+  <p class="sub">Copy it and share it anywhere.</p>
+
+  <div class="result">
+    <a id="short" href="{{ short_url }}" target="_blank">{{ short_url }}</a>
+    <button type="button" id="copy">Copy</button>
+  </div>
+
+  <p class="links"><a href="/stats/{{ code }}">View stats</a> · <a href="/">Shorten another</a></p>
+
+  <script>
+    document.getElementById("copy").addEventListener("click", async (e) => {
+      await navigator.clipboard.writeText(document.getElementById("short").href);
+      e.target.textContent = "Copied!";
+      setTimeout(() => (e.target.textContent = "Copy"), 1500);
+    });
+  </script>
+{% endblock %}

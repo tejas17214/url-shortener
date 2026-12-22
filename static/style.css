@@ -1,0 +1,191 @@
+:root {
+  --bg: #0b1020;
+  --card: rgba(255, 255, 255, 0.06);
+  --border: rgba(255, 255, 255, 0.12);
+  --text: #e8ecf8;
+  --muted: #94a3c4;
+  --accent: #7c5cff;
+  --accent2: #22d3ee;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  font-family: "Inter", system-ui, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(600px circle at 15% 10%, rgba(124, 92, 255, 0.35), transparent 60%),
+    radial-gradient(500px circle at 85% 90%, rgba(34, 211, 238, 0.25), transparent 60%),
+    var(--bg);
+  background-attachment: fixed;
+}
+
+.card {
+  width: 100%;
+  max-width: 440px;
+  padding: clamp(1.5rem, 5vw, 2.25rem);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  animation: rise 0.5s ease both;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.logo {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 1rem;
+  font-size: 1.4rem;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+}
+
+h1 {
+  margin: 0 0 0.4rem;
+  font-size: clamp(1.5rem, 6vw, 1.9rem);
+  letter-spacing: -0.02em;
+}
+.sub { margin: 0; color: var(--muted); line-height: 1.5; }
+
+form { display: grid; gap: 1rem; margin-top: 1.5rem; }
+
+label {
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+.optional { opacity: 0.7; font-weight: 400; }
+
+input {
+  width: 100%;
+  min-height: 46px;
+  padding: 0.75rem 0.9rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--text);
+  font: inherit;
+  font-size: 1rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+input::placeholder { color: #66718f; }
+input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(124, 92, 255, 0.25);
+}
+
+button {
+  min-height: 46px;
+  padding: 0.75rem 1.1rem;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--accent), #5b8cff);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(124, 92, 255, 0.4);
+}
+button:active { transform: translateY(0); }
+
+.result {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+  padding: 0.6rem 0.6rem 0.6rem 0.9rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.result a {
+  flex: 1;
+  min-width: 0;
+  color: var(--accent2);
+  font-weight: 500;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.result a:hover { text-decoration: underline; }
+.result button { min-height: 38px; padding: 0.4rem 0.9rem; font-size: 0.9rem; }
+
+.links { margin-top: 1.25rem; color: var(--muted); }
+.links a {
+  color: var(--text);
+  text-decoration: none;
+  border-bottom: 1px solid var(--border);
+}
+.links a:hover { border-color: var(--accent2); }
+
+.error {
+  margin: 1.25rem 0 0;
+  padding: 0.8rem 1rem;
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  border-radius: 12px;
+  color: #fca5a5;
+}
+
+.stat {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+  padding: 1.25rem;
+  background: linear-gradient(135deg, rgba(124, 92, 255, 0.2), rgba(34, 211, 238, 0.12));
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+.stat-number {
+  font-size: clamp(2.5rem, 12vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.stat-label { color: var(--muted); font-size: 1rem; }
+
+.info {
+  display: grid;
+  gap: 0.3rem;
+  margin-top: 1rem;
+  padding: 0.8rem 0.9rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.info-label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+.info a {
+  color: var(--accent2);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.info a:hover { text-decoration: underline; }

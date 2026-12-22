@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Shorten your links</h1>
+  <p class="sub">Paste a long URL and get a short one you can share anywhere.</p>
+  <form action="/shorten">
+    <label>
+      Long URL
+      <input type="url" name="url" placeholder="https://example.com/very/long/link" required>
+    </label>
+    <label>
+      Custom name <span class="optional">(optional)</span>
+      <input name="alias" placeholder="my-link">
+    </label>
+    <button>Shorten</button>
+  </form>
+{% endblock %}
