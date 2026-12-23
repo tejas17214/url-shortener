@@ -41,3 +41,4 @@ Then open http://127.0.0.1:5000
 
 ![Home page](screenshots/home.png)
 ![Result page](screenshots/result.png)
+![Stats page](screenshots/stats.png)
